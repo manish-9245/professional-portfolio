@@ -9,13 +9,14 @@ status: "Open source"
 type: "Desktop app"
 tags: "Computer Vision, Python, FastAPI, Open Source"
 date: "2026-12-10"
-image: "https://faceframe.buildwithmanish.com/og.png"
+image: "/image/optimized/project-faceframe.webp"
 repo: "https://github.com/manish-9245/faceframe"
 video: "https://faceframe.buildwithmanish.com/demo.mp4"
 video_poster: "/video/faceframe-demo.jpg"
 links: "Live site|https://faceframe.buildwithmanish.com/; Download for Mac|https://faceframe.buildwithmanish.com/download/mac"
-tech: "Face analysis|InsightFace buffalo_l (SCRFD detection, ArcFace embeddings), ONNX Runtime; Grouping|HDBSCAN; Backend|Python 3.10+, FastAPI, SSE; Frontend|Vanilla JS, no build step; Video|ffmpeg; Acceleration|CoreML (Apple Neural Engine), CUDA or CPU fallback; Distribution|macOS .dmg, shell installer, Docker"
+tech: "Face analysis|InsightFace buffalo_l (SCRFD detection + ArcFace embeddings) + ONNX Runtime; Grouping|HDBSCAN; Backend|Python 3.10+, FastAPI, SSE; Frontend|Vanilla JS, no build step; Video|ffmpeg; Acceleration|CoreML (Apple Neural Engine), CUDA or CPU fallback; Distribution|macOS .dmg, shell installer, Docker"
 application_category: "MultimediaApplication"
+operating_system: "macOS"
 ---
 Photographers and videographers deliver an event as one Google Drive folder with thousands of files, and every guest wants only the ones they are in. FaceFrame takes that folder (or a local one), finds every face, groups them by person, and gives you a gallery you can browse, download by person, and share as a static website. It is built for weddings, festivals, reunions and trips.
 
