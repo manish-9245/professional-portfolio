@@ -7,28 +7,39 @@ description: "FaceFrame groups the faces in a local folder or public Google Driv
 role: "Solo builder"
 status: "Open source"
 type: "Desktop app"
-tags: "Computer Vision, Python, Open Source"
+tags: "Computer Vision, Python, FastAPI, Open Source"
 date: "2026-12-10"
 image: "https://faceframe.buildwithmanish.com/og.png"
 repo: "https://github.com/manish-9245/faceframe"
 links: "Live site|https://faceframe.buildwithmanish.com/; Download for Mac|https://faceframe.buildwithmanish.com/download/mac"
-tech: "Face analysis|InsightFace (SCRFD detection, ArcFace embeddings); Video|ffmpeg; Acceleration|CoreML (Apple Neural Engine), CUDA or CPU fallback; Language|Python 3.10+; Distribution|macOS .dmg, shell installer, Docker"
+tech: "Face analysis|InsightFace buffalo_l (SCRFD detection, ArcFace embeddings), ONNX Runtime; Grouping|HDBSCAN; Backend|Python 3.10+, FastAPI, SSE; Frontend|Vanilla JS, no build step; Video|ffmpeg; Acceleration|CoreML (Apple Neural Engine), CUDA or CPU fallback; Distribution|macOS .dmg, shell installer, Docker"
 application_category: "MultimediaApplication"
 ---
-Event photographers and videographers usually hand over one huge shared folder. Finding yourself in it means scrolling through hundreds of frames. FaceFrame takes that folder, groups the faces by person, and gives each guest a gallery of their own photos and videos.
+Photographers and videographers deliver an event as one Google Drive folder with thousands of files, and every guest wants only the ones they are in. FaceFrame takes that folder (or a local one), finds every face, groups them by person, and gives you a gallery you can browse, download by person, and share as a static website. It is built for weddings, festivals, reunions and trips.
 
 ## What it does
 
-- Takes a local folder or a public Google Drive folder link, with no sign-in or API key.
-- Groups faces by person, with guards against splitting one person into several groups and a review list for uncertain matches.
-- Lets you merge, rename, hide and undo groupings in the interface.
-- Finds every photo of a person from a selfie or a live camera.
-- Exports a static website per person, or a zip of sites, that you can host on Cloudflare Pages, Netlify or Vercel. A "Link to Drive" option loads images from the shared folder instead of copying them.
+- Takes a public Google Drive folder link with no sign-in or API key, or a local folder.
+- Groups faces by person with InsightFace embeddings and HDBSCAN, plus a quality gate, a same-frame veto and a review queue so one person is not split into two groups.
+- Samples videos frame by frame, so a video shows up under every person found in it.
+- Finds every photo of you from a selfie or the live camera.
+- Lets you rename people, merge duplicates, mark a group "not a person" and undo.
+- Downloads one file, one person or everything as a streaming zip, and exports the gallery or one site per person to host anywhere. For Drive galleries, "Link to Drive" mode renders files from Drive instead of copying them.
 
-## How it runs
+## Architecture
 
-Everything runs locally. The server binds to 127.0.0.1, so the photos are never uploaded anywhere. Detection uses SCRFD and matching uses ArcFace embeddings from InsightFace, and ffmpeg handles video. On Apple Silicon it uses CoreML and the Neural Engine, with CUDA or CPU as fallbacks.
+Everything runs on one machine. A small FastAPI server starts one pipeline subprocess per job, so a crashed job cannot take the app down. The pipeline fetches, scans, extracts faces, clusters and finalizes. Progress is written as JSONL events and streamed to a vanilla-JS single-page app over SSE, so the log survives restarts. Jobs are plain files under `~/.faceframe`, with no database to run.
+
+Acceleration is picked at runtime: CUDA first, then CoreML on the Apple Neural Engine, then CPU. On an M-series Mac it processes about 6 files per second.
+
+## Privacy
+
+Photos, thumbnails, embeddings and galleries stay on your machine, and the server binds to 127.0.0.1 only. The only network calls are the one-time model download of about 300 MB and, for Drive sources, the download from Google. Face embeddings are biometric data, so if you publish a gallery of other people, tell them first.
+
+## Limits
+
+The static export has no selfie search, and videos show a poster frame. Tiny, blurred or turned-away faces can land in Unsorted, and recognition is not perfect, so review the duplicates panel after a big run.
 
 ## Try it
 
-Download the macOS app (Apple Silicon, macOS 12 or later) from the [FaceFrame site](https://faceframe.buildwithmanish.com/), or install from the terminal or with Docker. The code is MIT licensed on [GitHub](https://github.com/manish-9245/faceframe).
+Download the macOS app (Apple Silicon, macOS 12 or later) from the [FaceFrame site](https://faceframe.buildwithmanish.com/). It is not notarized yet, so right-click and choose Open the first time. You can also install from the terminal or with Docker. The code is MIT licensed on [GitHub](https://github.com/manish-9245/faceframe).

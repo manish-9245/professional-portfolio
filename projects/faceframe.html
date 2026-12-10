@@ -36,7 +36,7 @@
       "mainEntityOfPage": "https://www.buildwithmanish.com/projects/faceframe.html",
       "image": "https://faceframe.buildwithmanish.com/og.png",
       "datePublished": "2026-12-10",
-      "keywords": "Computer Vision, Python, Open Source",
+      "keywords": "Computer Vision, Python, FastAPI, Open Source",
       "codeRepository": "https://github.com/manish-9245/faceframe",
       "author": {
         "@type": "Person",
@@ -156,20 +156,26 @@
         <h2 class="section-title">How it's built</h2>
       </section>
       <div class="blog-post-layout">
-        <nav class="blog-toc" id="blog-toc" aria-label="Table of contents"><p class="blog-toc-title">Contents</p><ol><li><a href="#what-it-does">What it does</a></li><li><a href="#how-it-runs">How it runs</a></li><li><a href="#try-it">Try it</a></li></ol></nav>
-        <article class="blog-prose" id="blog-prose"><p>Event photographers and videographers usually hand over one huge shared folder. Finding yourself in it means scrolling through hundreds of frames. FaceFrame takes that folder, groups the faces by person, and gives each guest a gallery of their own photos and videos.</p>
+        <nav class="blog-toc" id="blog-toc" aria-label="Table of contents"><p class="blog-toc-title">Contents</p><ol><li><a href="#what-it-does">What it does</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#limits">Limits</a></li><li><a href="#try-it">Try it</a></li></ol></nav>
+        <article class="blog-prose" id="blog-prose"><p>Photographers and videographers deliver an event as one Google Drive folder with thousands of files, and every guest wants only the ones they are in. FaceFrame takes that folder (or a local one), finds every face, groups them by person, and gives you a gallery you can browse, download by person, and share as a static website. It is built for weddings, festivals, reunions and trips.</p>
 <h2 id="what-it-does">What it does</h2>
 <ul>
-<li>Takes a local folder or a public Google Drive folder link, with no sign-in or API key.</li>
-<li>Groups faces by person, with guards against splitting one person into several groups and a review list for uncertain matches.</li>
-<li>Lets you merge, rename, hide and undo groupings in the interface.</li>
-<li>Finds every photo of a person from a selfie or a live camera.</li>
-<li>Exports a static website per person, or a zip of sites, that you can host on Cloudflare Pages, Netlify or Vercel. A "Link to Drive" option loads images from the shared folder instead of copying them.</li>
+<li>Takes a public Google Drive folder link with no sign-in or API key, or a local folder.</li>
+<li>Groups faces by person with InsightFace embeddings and HDBSCAN, plus a quality gate, a same-frame veto and a review queue so one person is not split into two groups.</li>
+<li>Samples videos frame by frame, so a video shows up under every person found in it.</li>
+<li>Finds every photo of you from a selfie or the live camera.</li>
+<li>Lets you rename people, merge duplicates, mark a group "not a person" and undo.</li>
+<li>Downloads one file, one person or everything as a streaming zip, and exports the gallery or one site per person to host anywhere. For Drive galleries, "Link to Drive" mode renders files from Drive instead of copying them.</li>
 </ul>
-<h2 id="how-it-runs">How it runs</h2>
-<p>Everything runs locally. The server binds to 127.0.0.1, so the photos are never uploaded anywhere. Detection uses SCRFD and matching uses ArcFace embeddings from InsightFace, and ffmpeg handles video. On Apple Silicon it uses CoreML and the Neural Engine, with CUDA or CPU as fallbacks.</p>
+<h2 id="architecture">Architecture</h2>
+<p>Everything runs on one machine. A small FastAPI server starts one pipeline subprocess per job, so a crashed job cannot take the app down. The pipeline fetches, scans, extracts faces, clusters and finalizes. Progress is written as JSONL events and streamed to a vanilla-JS single-page app over SSE, so the log survives restarts. Jobs are plain files under <code>~/.faceframe</code>, with no database to run.</p>
+<p>Acceleration is picked at runtime: CUDA first, then CoreML on the Apple Neural Engine, then CPU. On an M-series Mac it processes about 6 files per second.</p>
+<h2 id="privacy">Privacy</h2>
+<p>Photos, thumbnails, embeddings and galleries stay on your machine, and the server binds to 127.0.0.1 only. The only network calls are the one-time model download of about 300 MB and, for Drive sources, the download from Google. Face embeddings are biometric data, so if you publish a gallery of other people, tell them first.</p>
+<h2 id="limits">Limits</h2>
+<p>The static export has no selfie search, and videos show a poster frame. Tiny, blurred or turned-away faces can land in Unsorted, and recognition is not perfect, so review the duplicates panel after a big run.</p>
 <h2 id="try-it">Try it</h2>
-<p>Download the macOS app (Apple Silicon, macOS 12 or later) from the <a href="https://faceframe.buildwithmanish.com/">FaceFrame site</a>, or install from the terminal or with Docker. The code is MIT licensed on <a href="https://github.com/manish-9245/faceframe">GitHub</a>.</p>
+<p>Download the macOS app (Apple Silicon, macOS 12 or later) from the <a href="https://faceframe.buildwithmanish.com/">FaceFrame site</a>. It is not notarized yet, so right-click and choose Open the first time. You can also install from the terminal or with Docker. The code is MIT licensed on <a href="https://github.com/manish-9245/faceframe">GitHub</a>.</p>
 </article>
         <aside class="blog-meta-col"><section class="blog-meta-card" aria-label="Role"><p class="blog-meta-label">Role</p><p class="blog-meta-value">Solo builder</p></section><section class="blog-meta-card" aria-label="Status"><p class="blog-meta-label">Status</p><p class="blog-meta-value">Open source</p></section><section class="blog-meta-card" aria-label="Source code"><p class="blog-meta-label">Source</p><a class="blog-meta-link" href="https://github.com/manish-9245/faceframe" target="_blank" rel="noreferrer">View on GitHub</a></section><section class="blog-meta-card" aria-label="Project navigation"><p class="blog-meta-label">Navigate</p><a class="blog-meta-link" href="/projects.html">← All projects</a></section></aside>
       </div>
@@ -182,8 +188,30 @@
           <div class="panel stack-group">
             <h3 class="stack-group-label">Face analysis</h3>
             <div class="stack">
-              <span role="status">InsightFace (SCRFD detection</span>
+              <span role="status">InsightFace buffalo_l (SCRFD detection</span>
               <span role="status">ArcFace embeddings)</span>
+              <span role="status">ONNX Runtime</span>
+            </div>
+          </div>
+          <div class="panel stack-group">
+            <h3 class="stack-group-label">Grouping</h3>
+            <div class="stack">
+              <span role="status">HDBSCAN</span>
+            </div>
+          </div>
+          <div class="panel stack-group">
+            <h3 class="stack-group-label">Backend</h3>
+            <div class="stack">
+              <span role="status">Python 3.10+</span>
+              <span role="status">FastAPI</span>
+              <span role="status">SSE</span>
+            </div>
+          </div>
+          <div class="panel stack-group">
+            <h3 class="stack-group-label">Frontend</h3>
+            <div class="stack">
+              <span role="status">Vanilla JS</span>
+              <span role="status">no build step</span>
             </div>
           </div>
           <div class="panel stack-group">
@@ -197,12 +225,6 @@
             <div class="stack">
               <span role="status">CoreML (Apple Neural Engine)</span>
               <span role="status">CUDA or CPU fallback</span>
-            </div>
-          </div>
-          <div class="panel stack-group">
-            <h3 class="stack-group-label">Language</h3>
-            <div class="stack">
-              <span role="status">Python 3.10+</span>
             </div>
           </div>
           <div class="panel stack-group">
