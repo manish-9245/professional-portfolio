@@ -11,6 +11,8 @@ tags: "Computer Vision, Python, FastAPI, Open Source"
 date: "2026-12-10"
 image: "https://faceframe.buildwithmanish.com/og.png"
 repo: "https://github.com/manish-9245/faceframe"
+video: "https://faceframe.buildwithmanish.com/demo.mp4"
+video_poster: "/video/faceframe-demo.jpg"
 links: "Live site|https://faceframe.buildwithmanish.com/; Download for Mac|https://faceframe.buildwithmanish.com/download/mac"
 tech: "Face analysis|InsightFace buffalo_l (SCRFD detection, ArcFace embeddings), ONNX Runtime; Grouping|HDBSCAN; Backend|Python 3.10+, FastAPI, SSE; Frontend|Vanilla JS, no build step; Video|ffmpeg; Acceleration|CoreML (Apple Neural Engine), CUDA or CPU fallback; Distribution|macOS .dmg, shell installer, Docker"
 application_category: "MultimediaApplication"
@@ -29,6 +31,8 @@ Photographers and videographers deliver an event as one Google Drive folder with
 ## Architecture
 
 Everything runs on one machine. A small FastAPI server starts one pipeline subprocess per job, so a crashed job cannot take the app down. The pipeline fetches, scans, extracts faces, clusters and finalizes. Progress is written as JSONL events and streamed to a vanilla-JS single-page app over SSE, so the log survives restarts. Jobs are plain files under `~/.faceframe`, with no database to run.
+
+![FaceFrame architecture: Drive link or local folder, fetch, scan, extract, cluster, finalize, job folder, FastAPI server, web app and static export](/image/optimized/faceframe-architecture.png)
 
 Acceleration is picked at runtime: CUDA first, then CoreML on the Apple Neural Engine, then CPU. On an M-series Mac it processes about 6 files per second.
 

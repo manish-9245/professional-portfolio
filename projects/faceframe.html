@@ -16,11 +16,15 @@
     <meta property="og:title" content="FaceFrame · Manish Tiwari" />
     <meta property="og:description" content="FaceFrame groups the faces in a local folder or public Google Drive link into per-person galleries using InsightFace, with selfie search and static per-person site export, and nothing uploaded." />
     <meta property="og:url" content="https://www.buildwithmanish.com/projects/faceframe.html" />
-    <meta property="og:image" content="https://faceframe.buildwithmanish.com/og.png" />
+    <meta property="og:image" content="https://www.buildwithmanish.com/video/faceframe-demo.jpg" />
+    <meta property="og:video" content="https://faceframe.buildwithmanish.com/demo.mp4" />
+    <meta property="og:video:type" content="video/mp4" />
+    <meta property="og:video:width" content="1920" />
+    <meta property="og:video:height" content="1080" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="FaceFrame · Manish Tiwari" />
     <meta name="twitter:description" content="FaceFrame groups the faces in a local folder or public Google Drive link into per-person galleries using InsightFace, with selfie search and static per-person site export, and nothing uploaded." />
-    <meta name="twitter:image" content="https://faceframe.buildwithmanish.com/og.png" />
+    <meta name="twitter:image" content="https://www.buildwithmanish.com/video/faceframe-demo.jpg" />
     <link rel="icon" type="image/webp" href="/image/optimized/favicon-64.webp" />
     <script id="project-schema" type="application/ld+json">{
   "@context": "https://schema.org",
@@ -34,7 +38,7 @@
       "operatingSystem": "Web",
       "url": "https://faceframe.buildwithmanish.com/",
       "mainEntityOfPage": "https://www.buildwithmanish.com/projects/faceframe.html",
-      "image": "https://faceframe.buildwithmanish.com/og.png",
+      "image": "https://www.buildwithmanish.com/video/faceframe-demo.jpg",
       "datePublished": "2026-12-10",
       "keywords": "Computer Vision, Python, FastAPI, Open Source",
       "codeRepository": "https://github.com/manish-9245/faceframe",
@@ -142,6 +146,15 @@
       </section>
       <hr class="divider" aria-hidden="true" />
 
+      <section class="surface" aria-label="Project video">
+        <div style="max-width: 760px; margin: 0 auto">
+          <figure class="project-card project-card--hero">
+            <video class="project-video" controls preload="metadata" poster="/video/faceframe-demo.jpg" aria-label="FaceFrame launch video">
+              <source src="https://faceframe.buildwithmanish.com/demo.mp4" type="video/mp4" />
+            </video>
+          </figure>
+        </div>
+      </section>
       <section class="surface" aria-label="Screenshot">
         <div style="max-width: 640px; margin: 0 auto">
           <figure class="project-card">
@@ -169,6 +182,7 @@
 </ul>
 <h2 id="architecture">Architecture</h2>
 <p>Everything runs on one machine. A small FastAPI server starts one pipeline subprocess per job, so a crashed job cannot take the app down. The pipeline fetches, scans, extracts faces, clusters and finalizes. Progress is written as JSONL events and streamed to a vanilla-JS single-page app over SSE, so the log survives restarts. Jobs are plain files under <code>~/.faceframe</code>, with no database to run.</p>
+<p><img src="/image/optimized/faceframe-architecture.png" alt="FaceFrame architecture: Drive link or local folder, fetch, scan, extract, cluster, finalize, job folder, FastAPI server, web app and static export"></p>
 <p>Acceleration is picked at runtime: CUDA first, then CoreML on the Apple Neural Engine, then CPU. On an M-series Mac it processes about 6 files per second.</p>
 <h2 id="privacy">Privacy</h2>
 <p>Photos, thumbnails, embeddings and galleries stay on your machine, and the server binds to 127.0.0.1 only. The only network calls are the one-time model download of about 300 MB and, for Drive sources, the download from Google. Face embeddings are biometric data, so if you publish a gallery of other people, tell them first.</p>
