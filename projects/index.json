@@ -13,6 +13,18 @@
     ]
   },
   {
+    "slug": "csdbuddy",
+    "title": "CSD Buddy",
+    "date": "2026-12-06",
+    "displayDate": "Dec 06, 2026",
+    "description": "A free browser extension that adds search, filters, sorting and a clear \\\"you can buy this\\\" label to the CSD AFD portal, so you stop paging through twelve products at a time.",
+    "tags": [
+      "Browser Extension",
+      "JavaScript",
+      "Open Source"
+    ]
+  },
+  {
     "slug": "netflix-blog",
     "title": "Write Like Netflix",
     "date": "2026-10-17",
