@@ -12,6 +12,7 @@ Contact: manishdoestech@gmail.com. Profiles: https://github.com/manish-9245 and 
 - [Contact](https://www.buildwithmanish.com/contact.html)
 
 ## Projects
+- [FaceFrame](https://www.buildwithmanish.com/projects/faceframe.html): A free, open-source Mac app that sorts event photos and videos by the people in them, entirely on your own machine, so every guest can find their own pictures.
 - [Write Like Netflix](https://www.buildwithmanish.com/projects/netflix-blog.html): Thirteen AI skills that draft an engineering blog post from measurements of 388 Netflix TechBlog posts, then grade it like an editor with a pass mark of 48 out of 70
 - [OS Genie](https://www.buildwithmanish.com/projects/os-genie.html): Four portable AI skills that take you from where to contribute to a merged pull request, with a numeric gate at every stage and a scorer you can run offline
 - [Wayfinder](https://www.buildwithmanish.com/projects/wayfinder.html): Self-hosted doubt as a service - one HTTP call turns any text in 100 plus languages into a calibrated act review escalate block verdict in about 33 ms with zero cost and nothing to parse

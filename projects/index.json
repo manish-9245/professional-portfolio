@@ -1,5 +1,18 @@
 [
   {
+    "slug": "faceframe",
+    "title": "FaceFrame",
+    "date": "2026-12-10",
+    "displayDate": "Dec 10, 2026",
+    "description": "A free, open-source Mac app that sorts event photos and videos by the people in them, entirely on your own machine, so every guest can find their own pictures.",
+    "tags": [
+      "Computer Vision",
+      "Python",
+      "FastAPI",
+      "Open Source"
+    ]
+  },
+  {
     "slug": "netflix-blog",
     "title": "Write Like Netflix",
     "date": "2026-10-17",

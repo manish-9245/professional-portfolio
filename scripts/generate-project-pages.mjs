@@ -423,6 +423,7 @@ function renderProjectPage(template, { meta, slug, title, contentHtml, tocHtml, 
     .replace(/<meta[^>]*?property="og:description"[^>]*?>/si, `<meta property="og:description" content="${escapeHtml(description)}" />`)
     .replace(/<meta[^>]*?property="og:url"[^>]*?>/si, `<meta property="og:url" content="${pageUrl}" />`)
     .replace(/<meta[^>]*?property="og:image"[^>]*?>/si, `<meta property="og:image" content="${escapeHtml(pageImage)}" />`)
+    .replace(/<meta[^>]*?property="og:image:alt"[^>]*?>/si, `<meta property="og:image:alt" content="${escapeHtml(title)} project preview" />`)
     .replace(/<meta[^>]*?name="twitter:title"[^>]*?>/si, `<meta name="twitter:title" content="${escapeHtml(title)} · Manish Tiwari" />`)
     .replace(/<meta[^>]*?name="twitter:description"[^>]*?>/si, `<meta name="twitter:description" content="${escapeHtml(description)}" />`)
     .replace(/<meta[^>]*?name="twitter:image"[^>]*?>/si, `<meta name="twitter:image" content="${escapeHtml(pageImage)}" />`);
@@ -445,7 +446,7 @@ function renderProjectPage(template, { meta, slug, title, contentHtml, tocHtml, 
         name: title,
         description,
         applicationCategory: meta.application_category || "DeveloperApplication",
-        operatingSystem: "Web",
+        operatingSystem: (meta.operating_system || "Web").trim(),
         url: primaryUrl,
         mainEntityOfPage: pageUrl,
         image: pageImage,
